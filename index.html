@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BTC 2010 // Kripto Polat Arşiv Gazetesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #d8cab3;
+      --paper: #f5ecda;
+      --paper-2: #ebe0c9;
+      --paper-3: #faf4e6;
+      --border: #8c7b65;
+      --border-dark: #2c2219;
+      --text: #1c1611;
+      --muted: #594a3c;
+      --green: #1e5631;
+      --green-dim: rgba(30, 86, 49, 0.10);
+      --red: #9b1c1c;
+      --red-dim: rgba(155, 28, 28, 0.10);
+      --amber: #854d0e;
+      --amber-dim: rgba(133, 77, 14, 0.11);
+      --blue: #1e40af;
+      --blue-dim: rgba(30, 64, 175, 0.10);
+      --font-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-mono: 'Courier Prime', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(255, 248, 232, 0.45) 0%, transparent 65%),
+        radial-gradient(circle at 50% 85%, rgba(92, 72, 48, 0.25) 0%, transparent 70%);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      line-height: 1.55;
+      position: relative;
+    }
+
+    /* Eski Kâğıt Dokusu (Tıklamaları Engellemez) */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.26;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    .terminal {
+      width: 100%;
+      max-width: 490px;
+      background: var(--paper);
+      background-image:
+        linear-gradient(to bottom, rgba(255, 252, 245, 0.45), rgba(226, 211, 184, 0.35));
+      border: 4px double var(--border-dark);
+      border-radius: 3px;
+      box-shadow:
+        0 14px 36px rgba(34, 24, 14, 0.28),
+        inset 0 0 38px rgba(139, 111, 78, 0.18);
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .terminal.danger-glow {
+      border-color: var(--red);
+      box-shadow:
+        0 14px 36px rgba(155, 28, 28, 0.28),
+        inset 0 0 38px rgba(155, 28, 28, 0.14);
+    }
+
+    /* Gazete Künyesi (Üst Çubuk) */
+    .top-bar {
+      background: var(--paper-2);
+      padding: 9px 14px;
+      border-bottom: 2px solid var(--border-dark);
+      box-shadow: 0 2px 0 var(--paper), 0 3px 0 var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .dots span#brandHeader {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid var(--border-dark);
+    }
+    .dot.r { background: #8c2d19; }
+    .dot.y { background: #b3802b; }
+    .dot.g { background: #2c4c3b; }
+
+    .audio-controls {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .sound-btn {
+      background: var(--paper-3);
+      border: 1px solid var(--border-dark);
+      color: var(--muted);
+      padding: 3px 7px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      width: auto;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 1px 1px 0 var(--border-dark);
+    }
+
+    .sound-btn.active {
+      color: var(--text);
+      background: #e7dac1;
+      border-color: var(--border-dark);
+    }
+
+    .sound-btn.warn {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .content {
+      padding: 18px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes pulseRing {
+      0% { r: 4; opacity: 0.9; }
+      100% { r: 11; opacity: 0; }
+    }
+
+    .pulse-circle {
+      animation: pulseRing 1.6s infinite ease-out;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Zaman Çizelgesi Çubuğu */
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-seg {
+      height: 5px;
+      border: 1px solid var(--border);
+      background: var(--paper-2);
+      transition: background 0.3s ease;
+    }
+
+    .timeline-seg.done {
+      background: #7c6a53;
+      border-color: var(--border-dark);
+    }
+
+    .timeline-seg.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* Mürekkep Damgası Rozeti */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 2px;
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      margin-bottom: 10px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      transform: rotate(-0.6deg);
+    }
+
+    /* Gazete Manşeti */
+    h1 {
+      font-family: var(--font-head);
+      font-size: 23px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      color: var(--text);
+      border-top: 1.5px solid var(--border-dark);
+      border-bottom: 1.5px solid var(--border-dark);
+      padding: 8px 0;
+    }
+
+    .subtitle {
+      color: #2e251d;
+      font-size: 13.5px;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .status-banner {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 2px;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--paper-2);
+      border: 1px solid var(--border-dark);
+    }
+
+    /* Borsa Cetveli Kutuları */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .stat-box {
+      background: var(--paper-3);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 10px;
+      box-shadow: inset 0 0 10px rgba(140, 123, 101, 0.12);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-bottom: 2px;
+      letter-spacing: 0.3px;
+      border-bottom: 1px dashed rgba(140, 123, 101, 0.45);
+      padding-bottom: 2px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .stat-value.green { color: var(--green); }
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.red { color: var(--red); }
+
+    /* Stres Göstergesi */
+    .stress-wrap {
+      background: var(--paper-3);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 10px;
+      margin-bottom: 11px;
+    }
+
+    .stress-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--paper-2);
+      border: 1px solid var(--border-dark);
+      overflow: hidden;
+    }
+
+    .stress-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--green);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+    }
+
+    /* Eski Borsa Mürekkep Grafiği */
+    .chart-box {
+      background: var(--paper-3);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      border-bottom: 1px solid rgba(44, 34, 25, 0.2);
+      padding-bottom: 4px;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    svg#priceChart {
+      width: 100%;
+      height: 62px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Gazete Kupürü / Senaryo Kartı */
+    .scenario-card {
+      background: var(--paper-2);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 13px;
+      margin-bottom: 14px;
+      box-shadow: 2px 2px 0 rgba(44, 34, 25, 0.15);
+    }
+
+    .scenario-card.broke-card {
+      border-left-color: var(--red);
+    }
+
+    .scenario-card.rich-card {
+      border-left-color: var(--blue);
+    }
+
+    .scenario-title {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 7px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .scenario-desc {
+      font-size: 13.5px;
+      color: #261e17;
+      margin-bottom: 10px;
+    }
+
+    /* Eski Mektup / Daktilo Notu */
+    .psych-note {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-style: italic;
+      color: #36281c;
+      background: #fbf7ee;
+      border: 1px dashed var(--border-dark);
+      padding: 9px 11px;
+      border-radius: 2px;
+      line-height: 1.45;
+      position: relative;
+    }
+
+    /* Karar Sonucu Mektup Kâğıdı */
+    .outcome-card {
+      background: var(--paper-3);
+      border: 2px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 3px 3px 0 rgba(44, 34, 25, 0.2);
+    }
+
+    .outcome-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+      display: block;
+      border-bottom: 1px solid rgba(44, 34, 25, 0.25);
+      padding-bottom: 4px;
+    }
+
+    .delta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .delta-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: var(--paper-2);
+      border: 1px solid var(--border-dark);
+      color: var(--text);
+    }
+
+    .delta-pill.pos {
+      color: var(--green);
+      background: var(--green-dim);
+      border-color: var(--green);
+    }
+
+    .delta-pill.neg {
+      color: var(--red);
+      background: var(--red-dim);
+      border-color: var(--red);
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Tipo Baskı Karar Butonları */
+    button {
+      width: 100%;
+      text-align: left;
+      background: var(--paper-3);
+      color: var(--text);
+      border: 1.5px solid var(--border-dark);
+      padding: 11px 14px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: var(--font-body);
+      line-height: 1.4;
+      box-shadow: 2px 2px 0 var(--border-dark);
+    }
+
+    button:hover {
+      background: #e9dcc2;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--border-dark);
+    }
+
+    button:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border-dark);
+    }
+
+    .btn-primary {
+      background: var(--border-dark);
+      color: var(--paper-3);
+      border: 1.5px solid var(--border-dark);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.4px;
+      padding: 13px;
+      box-shadow: 3px 3px 0 #7a6650;
+    }
+
+    .btn-primary:hover {
+      background: #3d2f23;
+      color: #fffaf0;
+      box-shadow: 4px 4px 0 #7a6650;
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border: 1px dashed var(--red);
+      color: var(--red);
+      font-size: 12px;
+      box-shadow: none;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--red-dim);
+      box-shadow: none;
+    }
+
+    .btn-cta {
+      background: var(--red);
+      color: var(--paper-3);
+      border: 1.5px solid var(--border-dark);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 13px;
+      display: block;
+      text-decoration: none;
+      border-radius: 2px;
+      margin-top: 10px;
+      box-shadow: 3px 3px 0 var(--border-dark);
+    }
+
+    .btn-cta:hover {
+      background: #7f1616;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border-dark);
+      background: var(--paper-2);
+      color: var(--text);
+      transition: all 0.14s ease;
+      box-shadow: 2px 2px 0 var(--border-dark);
+    }
+
+    .btn-social:hover {
+      background: #e2d2b5;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      margin-top: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--paper-2);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    /* Final Gazete Karnesi */
+    .scorecard {
+      background: var(--paper-3);
+      border: 2px solid var(--border-dark);
+      border-radius: 2px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .rank-title {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--green);
+      margin: 4px 0 8px;
+      border-bottom: 1.5px solid var(--border-dark);
+      padding-bottom: 6px;
+    }
+
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+
+    .compare-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .share-preview-wrap {
+      margin-top: 12px;
+      background: var(--paper-2);
+      border: 1px dashed var(--border-dark);
+      border-radius: 2px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .share-preview-wrap img {
+      width: 100%;
+      max-width: 215px;
+      border-radius: 2px;
+      border: 2px solid var(--border-dark);
+      box-shadow: 4px 4px 0 rgba(44, 34, 25, 0.25);
+      display: block;
+      margin: 0 auto 7px;
+    }
+
+    .share-hint {
+      font-size: 11px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .log-box {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #2e241b;
+      background: var(--paper-2);
+      border: 1px solid var(--border);
+      padding: 9px;
+      border-radius: 2px;
+      margin-top: 10px;
+      max-height: 115px;
+      overflow-y: auto;
+      line-height: 1.55;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="paper-grain"></div>
+
+<div class="terminal" id="terminalBox">
+  <div class="top-bar">
+    <div class="dots">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+      <span id="brandHeader" style="margin-left:3px;">KRİPTO POLAT GAZETESİ</span>
+    </div>
+    <div class="audio-controls">
+      <button class="sound-btn active" id="musicToggle" onclick="toggleMusic()">🎵 Müzik</button>
+      <button class="sound-btn active" id="soundToggle" onclick="toggleSound()">🔊 Efekt</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="content">
+    <div class="badge">● ARŞİV BASKISI: TEMMUZ 2010</div>
+    <h1>"2010'da 100 Dolarlık Bitcoin Alsaydım..."</h1>
+    <p class="subtitle">
+      Herkes geçmiş grafiğe bakıp milyoner olacağını sanıyor. Peki internet kafede oturduğun günlerden 2026'ya kadar; ailenin "ev al" baskısına, batan borsalara, parayı erken çekip dışarıda kalmanın pişmanlığına veya batıp sıfırlanmaya dayanabilecek misin?
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">BAŞLANGIÇ SERMAYESİ</div>
+        <div class="stat-value green">$100.00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">ALINAN MİKTAR ($0.08)</div>
+        <div class="stat-value">1,250.00 BTC</div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-title">Simülasyon Kuralları</div>
+      <div class="scenario-desc" style="margin-bottom:0;">
+        • 2010'dan 2026'ya kadar <strong>11 gerçek kırılma anından</strong> geçeceksin.<br>
+        • Parayı erken çekersen veya batarsan senaryo buna göre değişir: dışarıda kalmanın FOMO'sunu ya da batmış olmanın gerçekliğini yaşarsın.<br>
+        • Psikolojik stresin <strong>%100'e vurursa</strong> panik atak geçirir ve o anki dip fiyattan her şeyi satıp batarsın!
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startGame()">ZAMAN MAKİNESİNİ ÇALIŞTIR →</button>
+
+    <div class="social-grid" style="margin-top:10px;">
+      <a class="btn-social tg" href="https://t.me/crypto_polat" target="_blank" rel="noopener">📢 Telegram Kanalı</a>
+      <a class="btn-social tt" href="https://www.tiktok.com/@cryptopolat?_r=1&_t=ZS-9CAtL2Pn9QT" target="_blank" rel="noopener">🎵 TikTok (@cryptopolat)</a>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" class="content hidden">
+    <div class="timeline-bar" id="timelineBar"></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="badge" id="stepDate">TEMMUZ 2010</span>
+      <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--muted);" id="stepCounter">SAYFA 1 / 11</span>
+    </div>
+
+    <div class="status-banner" id="playerStatusBanner">
+      <span>DURUM: <strong style="color:var(--green);">OYUNDA (BTC TUTUYOR)</strong></span>
+      <span id="realLifeAsset">Hayat: Öğrenci Evi</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">CÜZDANDAKİ BTC</div>
+        <div class="stat-value" id="btcDisplay">1,250.00 BTC</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">TOPLAM SERVET</div>
+        <div class="stat-value green" id="netWorthDisplay">$100</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">CEBİNDEKİ NAKİT</div>
+        <div class="stat-value amber" id="cashDisplay">$0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">GÜNCEL BTC FİYATI</div>
+        <div class="stat-value" id="priceDisplay">$0.08</div>
+      </div>
+    </div>
+
+    <div class="stress-wrap">
+      <div class="stress-header">
+        <span>PSİKOLOJİK STRES & PİŞMANLIK</span>
+        <span id="stressText">%10 (Keyfi Yerinde)</span>
+      </div>
+      <div class="stress-track">
+        <div class="stress-fill" id="stressFill"></div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-header">
+        <span style="color:var(--muted); font-weight:700;">BTC/USD BORSA CETVELİ</span>
+        <span class="price-tag" id="priceChangeTag">Başlangıç: $0.08</span>
+      </div>
+      <svg id="priceChart" viewBox="0 0 300 60" preserveAspectRatio="none"></svg>
+    </div>
+
+    <!-- DECISION VIEW -->
+    <div id="decisionView">
+      <div class="scenario-card" id="scenarioCard">
+        <div class="scenario-title" id="scenarioTitle">Başlık</div>
+        <div class="scenario-desc" id="scenarioDesc">Açıklama</div>
+        <div class="psych-note" id="psychNote">İç sesin: ...</div>
+      </div>
+
+      <div class="choices" id="choicesContainer"></div>
+    </div>
+
+    <!-- IMMEDIATE CONSEQUENCE / OUTCOME VIEW -->
+    <div id="outcomeView" class="hidden">
+      <div class="outcome-card" id="outcomeCard">
+        <span class="outcome-tag" id="outcomeTag">KARARININ SONUCU</span>
+        <div class="scenario-title" id="outcomeTitle">Ne Oldu?</div>
+        <div class="scenario-desc" id="outcomeText" style="margin-bottom:0;">Sonuç açıklaması</div>
+        <div class="delta-pills" id="outcomeDeltas"></div>
+      </div>
+      <button class="btn-primary" id="nextStepBtn" onclick="proceedNext()">SONRAKİ YILA İLERLE →</button>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="endScreen" class="content hidden">
+    <div class="badge" id="endBadge">● 2026 ÖZEL SAYI</div>
+    <div class="scorecard" id="scorecardBox">
+      <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--muted);">2010–2026 YATIRIMCI KARNEN</div>
+      <div class="rank-title" id="rankTitle">SOĞUKKANLI STRATEJİST</div>
+      <p style="font-size:13px; color:#2b2118; margin-bottom:10px;" id="rankSummary"></p>
+
+      <div class="compare-row">
+        <span style="color:var(--muted);">Senin Toplam Servetin:</span>
+        <strong style="font-family:var(--font-mono); color:var(--green);" id="finalUserWorth">$0</strong>
+      </div>
+      <div class="compare-row">
+        <span style="color:var(--muted);">Kalan BTC / Nakit:</span>
+        <span style="font-family:var(--font-mono); font-weight:700;" id="finalBreakdown">0 BTC / $0</span>
+      </div>
+      <div class="compare-row">
+        <span style="color:var(--muted);">Hiç Dokunmasaydın (2026):</span>
+        <strong style="font-family:var(--font-mono); color:var(--amber);" id="finalHodlWorth">$118.75M</strong>
+      </div>
+
+      <!-- HİKÂYEDE PAYLAŞILABİLİR GÖRSEL SONUÇ KARTI -->
+      <div class="share-preview-wrap">
+        <img id="sharePreviewImg" alt="Sonuç Kartı Önizleme" />
+        <div class="share-hint">Hikâyede paylaşmak için gazete kupürüne basılı tutup kaydedebilir veya aşağıdaki butonu kullanabilirsin.</div>
+      </div>
+
+      <div class="log-box" id="decisionLog"></div>
+    </div>
+
+    <button class="btn-primary" id="shareBtn" onclick="shareResultCard()">GAZETE KUPÜRÜNÜ PAYLAŞ / İNDİR 📰</button>
+
+    <a class="btn-cta" id="ctaLink" href="https://t.me/Cryptopolatbot" target="_blank" rel="noopener">
+      🤖 Duygularla değil, sistemle ilerle → Ücretsiz Rehber Botu
+    </a>
+
+    <div class="social-grid">
+      <a class="btn-social tg" href="https://t.me/crypto_polat" target="_blank" rel="noopener">📢 Telegram Kanalı</a>
+      <a class="btn-social tt" href="https://www.tiktok.com/@cryptopolat?_r=1&_t=ZS-9CAtL2Pn9QT" target="_blank" rel="noopener">🎵 TikTok (@cryptopolat)</a>
+    </div>
+
+    <button class="btn-secondary" onclick="restartGame()">SİMÜLASYONU TEKRAR OYNA ↺</button>
+  </div>
+</div>
+
+<!-- GÖRSEL SONUÇ KARTI ÜRETİCİ (GİZLİ CANVAS) -->
+<canvas id="shareCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+<script>
+  const CONFIG = {
+    brandName: "KRİPTO POLAT GAZETESİ",
+    botUrl: "https://t.me/Cryptopolatbot",
+    telegramUrl: "https://t.me/crypto_polat",
+    tiktokUrl: "https://www.tiktok.com/@cryptopolat?_r=1&_t=ZS-9CAtL2Pn9QT",
+    initialBtc: 1250,
+    initialPrice: 0.08,
+    finalPrice2026: 95000
+  };
+
+  document.getElementById("brandHeader").textContent = CONFIG.brandName;
+
+  // --- SENKRON KİLİT AÇMALI KARANLIK & GİZEMLİ SES MOTORU ---
+  let soundEnabled = true;
+  let musicEnabled = true;
+  let audioCtx = null;
+  let musicInitialized = false;
+  let musicMasterGain = null;
+  let droneFilter = null;
+  let noteScheduler = null;
+  let noteStepIndex = 0;
+  let playMysteryNoteFn = null;
+
+  const MYSTERY_SCALE = [
+    440.00, // A4
+    466.16, // Bb4
+    587.33, // D5
+    523.25, // C5
+    698.46, // F5
+    587.33, // D5
+    466.16, // Bb4
+    830.61, // G#5
+    880.00, // A5
+    698.46, // F5
+    587.33, // D5
+    466.16  // Bb4
+  ];
+
+  function updateMusicButtonUI() {
+    const btn = document.getElementById("musicToggle");
+    if (!btn) return;
+    btn.classList.remove("active", "warn");
+
+    if (!musicEnabled) {
+      btn.textContent = "🔇 Kapalı";
+      return;
+    }
+
+    if (audioCtx && audioCtx.state === "running") {
+      btn.textContent = "🎵 Açık";
+      btn.classList.add("active");
+    } else if (musicInitialized) {
+      btn.textContent = "⚠️ Engelli";
+      btn.classList.add("warn");
+    } else {
+      btn.textContent = "🎵 Müzik";
+      btn.classList.add("active");
+    }
+  }
+
+  function unlockAudioSync() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass();
+    }
+
+    if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+      audioCtx.resume().then(updateMusicButtonUI).catch(() => {});
+    }
+
+    try {
+      const buffer = audioCtx.createBuffer(1, 1, 22050);
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioCtx.destination);
+      source.start(0);
+    } catch (e) {}
+  }
+
+  document.addEventListener("touchstart", unlockAudioSync, { passive: true });
+  document.addEventListener("pointerdown", unlockAudioSync, { passive: true });
+  document.addEventListener("click", unlockAudioSync, { passive: true });
+
+  function initDarkAmbientMusic() {
+    unlockAudioSync();
+    if (!audioCtx) return;
+
+    if (musicInitialized) {
+      updateMusicButtonUI();
+      return;
+    }
+    musicInitialized = true;
+
+    const now = audioCtx.currentTime;
+
+    const compressor = audioCtx.createDynamicsCompressor();
+    compressor.threshold.setValueAtTime(-18, now);
+    compressor.knee.setValueAtTime(12, now);
+    compressor.ratio.setValueAtTime(4, now);
+    compressor.attack.setValueAtTime(0.01, now);
+    compressor.release.setValueAtTime(0.25, now);
+    compressor.connect(audioCtx.destination);
+
+    musicMasterGain = audioCtx.createGain();
+    musicMasterGain.gain.setValueAtTime(0.85, now);
+    musicMasterGain.connect(compressor);
+
+    droneFilter = audioCtx.createBiquadFilter();
+    droneFilter.type = "lowpass";
+    droneFilter.frequency.setValueAtTime(950, now);
+    droneFilter.Q.setValueAtTime(1.6, now);
+    droneFilter.connect(musicMasterGain);
+
+    const lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    lfo.type = "sine";
+    lfo.frequency.setValueAtTime(0.14, now);
+    lfoGain.gain.setValueAtTime(220, now);
+    lfo.connect(lfoGain);
+    lfoGain.connect(droneFilter.frequency);
+    lfo.start(now);
+
+    const padVoices = [
+      { freq: 146.83, type: "triangle", gain: 0.24 },
+      { freq: 220.00, type: "triangle", gain: 0.22 },
+      { freq: 293.66, type: "sawtooth", gain: 0.12 },
+      { freq: 349.23, type: "sine",     gain: 0.20 }
+    ];
+
+    padVoices.forEach(v => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = v.type;
+      osc.frequency.setValueAtTime(v.freq, now);
+      g.gain.setValueAtTime(v.gain, now);
+      osc.connect(g);
+      g.connect(droneFilter);
+      osc.start(now);
+    });
+
+    const delay = audioCtx.createDelay(2.0);
+    delay.delayTime.setValueAtTime(0.48, now);
+
+    const feedback = audioCtx.createGain();
+    feedback.gain.setValueAtTime(0.40, now);
+
+    const delayFilter = audioCtx.createBiquadFilter();
+    delayFilter.type = "lowpass";
+    delayFilter.frequency.setValueAtTime(1400, now);
+
+    delay.connect(delayFilter);
+    delayFilter.connect(feedback);
+    feedback.connect(delay);
+    delayFilter.connect(musicMasterGain);
+
+    playMysteryNoteFn = () => {
+      if (!musicEnabled || !audioCtx) return;
+      if (audioCtx.state !== "running") {
+        audioCtx.resume().then(updateMusicButtonUI).catch(() => {});
+      }
+
+      const t = audioCtx.currentTime;
+      const freq = MYSTERY_SCALE[noteStepIndex % MYSTERY_SCALE.length];
+      noteStepIndex++;
+
+      const noteOsc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+      const noteFilter = audioCtx.createBiquadFilter();
+
+      noteOsc.type = "triangle";
+      noteOsc.frequency.setValueAtTime(freq, t);
+
+      subOsc.type = "sine";
+      subOsc.frequency.setValueAtTime(freq * 0.5, t);
+
+      noteFilter.type = "lowpass";
+      noteFilter.frequency.setValueAtTime(1800, t);
+      noteFilter.frequency.exponentialRampToValueAtTime(650, t + 1.9);
+
+      const subGain = audioCtx.createGain();
+      subGain.gain.setValueAtTime(0.45, t);
+
+      noteGain.gain.setValueAtTime(0.001, t);
+      noteGain.gain.linearRampToValueAtTime(0.42, t + 0.09);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, t + 2.1);
+
+      noteOsc.connect(noteFilter);
+      subOsc.connect(subGain);
+      subGain.connect(noteFilter);
+      noteFilter.connect(noteGain);
+
+      noteGain.connect(musicMasterGain);
+      noteGain.connect(delay);
+
+      noteOsc.start(t);
+      subOsc.start(t);
+      noteOsc.stop(t + 2.2);
+      subOsc.stop(t + 2.2);
+    };
+
+    noteScheduler = setInterval(playMysteryNoteFn, 2100);
+    playMysteryNoteFn();
+    setTimeout(updateMusicButtonUI, 120);
+  }
+
+  function setMusicVolume(active) {
+    if (!musicInitialized || !musicMasterGain || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    musicMasterGain.gain.cancelScheduledValues(now);
+    musicMasterGain.gain.setValueAtTime(active ? 0.85 : 0.0001, now);
+    if (active && playMysteryNoteFn) {
+      playMysteryNoteFn();
+    }
+  }
+
+  function updateMusicTension(stressLevel) {
+    if (!musicInitialized || !droneFilter || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const targetFreq = stressLevel >= 75 ? 1350 : stressLevel >= 40 ? 1100 : 880;
+    droneFilter.frequency.setTargetAtTime(targetFreq, now, 0.5);
+  }
+
+  function toggleMusic() {
+    unlockAudioSync();
+    musicEnabled = !musicEnabled;
+
+    if (musicEnabled) {
+      initDarkAmbientMusic();
+      setMusicVolume(true);
+    } else {
+      setMusicVolume(false);
+    }
+    updateMusicButtonUI();
+  }
+
+  function toggleSound() {
+    unlockAudioSync();
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById("soundToggle");
+    btn.textContent = soundEnabled ? "🔊 Efekt" : "🔇 Efekt";
+    btn.classList.toggle("active", soundEnabled);
+    if (soundEnabled) playTone("click");
+  }
+
+  function triggerHaptic(type) {
+    if (!navigator.vibrate) return;
+    try {
+      if (type === "crash") navigator.vibrate([80, 50, 120]);
+      else if (type === "cash") navigator.vibrate([35, 30, 35]);
+      else navigator.vibrate(18);
+    } catch (e) {}
+  }
+
+  function playTone(type) {
+    triggerHaptic(type);
+    if (!soundEnabled) return;
+    try {
+      unlockAudioSync();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+      if (type === "click") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(660, now);
+        gain.gain.setValueAtTime(0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (type === "cash") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880.00, now + 0.08);
+        gain.gain.setValueAtTime(0.38, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === "crash") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.38);
+        gain.gain.setValueAtTime(0.38, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.39);
+        osc.start(now);
+        osc.stop(now + 0.40);
+      }
+    } catch (e) {}
+  }
+
+  // --- 11 ADIMLI, 3 DURUMLU SENARYOLAR ---
+  const SCENARIOS = [
+    {
+      date: "TEMMUZ 2010",
+      price: 0.08,
+      changeTag: "Başlangıç: $0.08",
+      isDrop: false,
+      points: [52, 50, 48, 46, 43, 40],
+      inMarket: {
+        title: "İnternet Kafede İlk Alım: 1,250 BTC",
+        desc: "Arkadaşların Counter-Strike atarken sen forumda okuduğun garip bir dijital paraya $100 yatırdın. O parayla o dönem ancak 2 büyük boy pizza alınıyordu.",
+        psych: "Kanka: 'Oğlum o dijital para mı yeniyor mu? Git bari iki iskender yeseydik.'",
+        choices: [
+          {
+            text: "Boşver, zaten 2 pizza parası deyip kenara at (HODL)",
+            action: "hold",
+            stressDelta: 0,
+            log: "2010: 2 pizza parasına 1,250 BTC aldın.",
+            outcomeTitle: "Cüzdan Şifresini Not Defterine Yazdın",
+            outcomeText: "Kimse senin bu 'oyuncak parayı' aldığını bilmiyor. Hayat normal akışında devam ederken 1 yıl sonra ekran kıpkırmızı kesiliyor..."
+          },
+          {
+            text: "Saçmaladım deyip daha ilk haftadan $100'ı geri çek",
+            action: "sellAll",
+            stressDelta: -10,
+            log: "2010: Daha ilk haftadan korkup $100'ı geri çektin.",
+            outcomeTitle: "2 Pizza Parasını Kurtardın!",
+            outcomeText: "Arkadaşlarınla gidip güzel bir yemek yedin. Cüzdanında 0 BTC var ve aklın rahat. Bakalım ileride neler kaçıracaksın..."
+          }
+        ]
+      }
+    },
+    {
+      date: "HAZİRAN 2011",
+      price: 2.00,
+      changeTag: "$31'dan $2'ye Çakıldı (-93%)",
+      isDrop: true,
+      points: [54, 48, 36, 14, 6, 56],
+      inMarket: {
+        title: "İlk Büyük Şok: Hesabın %93 Eridi!",
+        desc: "Geçen ay ekranda $38,750 görünce araba bakmaya başlamıştın. Mt. Gox hacklendi ve fiyat bir gecede $2'ye çakıldı. Servetin $2,500'a düştü.",
+        psych: "İç sesin: 'Göz göre göre 36 bin dolar eridi! Zararın neresinden dönersen kârdır.'",
+        choices: [
+          {
+            text: "Yarısını (%50) sat, en azından $1,250 cebine girsin",
+            action: "sellHalf",
+            stressDelta: -15,
+            log: "2011: %93 çöküşte korkup yarısını sattın.",
+            outcomeTitle: "Yarısını Kurtardın, Yarısı İçeride",
+            outcomeText: "Cebine nakit girdi ve biraz rahatladın. En azından 'hiçbir şey alamadım' demeyeceksin."
+          },
+          {
+            text: "Dişini sık, ekranı kapat ve bekle (HODL)",
+            action: "hold",
+            stressDelta: 30,
+            log: "2011: %93 erimeye rağmen tek satoshi satmadın.",
+            outcomeTitle: "Uykusuz Geceler Başladı",
+            outcomeText: "Ekrandaki o $38,750 rakamını unutamıyorsun ama tek bir sat tuşuna bile basmadın."
+          },
+          {
+            text: "Battık! Kalan hepsini satıp bu stresten kurtul",
+            action: "sellAll",
+            stressDelta: -25,
+            log: "2011: Çöküşte 'battık' deyip hepsini sattın.",
+            outcomeTitle: "Masadan Kalktın!",
+            outcomeText: "Elindeki tüm BTC'leri sattın ($2,500 nakit). Artık gece rahat uyuyabilirsin ama Bitcoin defteri senin için kapandı."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Dışarıdan İzlemek: Fiyat Önce $31 Oldu Sonra $2'ye Çakıldı",
+        desc: "Sen geçen yıl $100'ını geri çekmiştin. Haberlerde Bitcoin'in önce $31'a fırladığını, sonra hacklenip $2'ye düştüğünü okudun.",
+        psych: "İç sesin: 'İyi ki erken çıkmışım bak patladı işte! Ama ya yine yükselirse?'",
+        choices: [
+          {
+            text: "Hah, ben demiştim balondu! Uzak durmaya devam et",
+            action: "hold",
+            stressDelta: -5,
+            log: "2011: Dışarıdan izleyip 'balonmuş' dedin.",
+            outcomeTitle: "Haklı Çıkmanın Keyfi",
+            outcomeText: "Arkadaşlarına 'Gördünüz mü patladı' deyip çayını yudumladın."
+          },
+          {
+            text: "Düşmüşken harçlığından $100 at (+50 BTC geri al)",
+            action: "buySmall100",
+            stressDelta: 15,
+            log: "2011: Dipten $100 ile 50 BTC alarak geri döndün.",
+            outcomeTitle: "Gizlice Oyuna Geri Döndün!",
+            outcomeText: "Kimseye çaktırmadan dipten 50 BTC kaptın. Bakalım bu sefer sabredebilecek misin?"
+          }
+        ]
+      }
+    },
+    {
+      date: "KASIM 2013",
+      price: 420,
+      changeTag: "$1,150 Zirvesinden Düşüş (-63%)",
+      isDrop: true,
+      points: [54, 46, 28, 8, 26, 42],
+      inMarket: {
+        title: "Aile Baskısı: 'Sat Şunu da Bir 2+1 Ev Alalım!'",
+        desc: "Bitcoin ilk kez $1,000'ı geçti, sonra Çin yasaklayınca $420'ye düştü. Ekranda yüz binlerce dolar yazıyor ama hâlâ kirada oturuyorsun.",
+        psych: "Annen: 'Oğlum ekrandaki hayali sayıya güvenme, sat şunu da başını sokacak bir ev al!'",
+        choices: [
+          {
+            text: "%40'ını satıp kendine güzel bir ev ve araba al",
+            action: "sell40",
+            stressDelta: -25,
+            asset: "Kendi Evin & Araban",
+            log: "2013: %40 satıp ev ve araba aldın.",
+            outcomeTitle: "Tapuyu Cebine Koydun!",
+            outcomeText: "Ailenin duasını aldın, artık kiracı değilsin! Üstelik içeride hâlâ ciddi miktarda BTC duruyor."
+          },
+          {
+            text: "Kimseyi dinleme, kirada oturmaya devam et (HODL)",
+            action: "hold",
+            stressDelta: 25,
+            log: "2013: Ev alma baskısına rağmen satmadın.",
+            outcomeTitle: "Aile Meclisinde 'İnatçı' İlan Edildin",
+            outcomeText: "Herkes senin bu parayı batıracağını düşünüyor ama sen ekranı kapatıp yoluna devam ediyorsun."
+          },
+          {
+            text: "Tamamını sat, bu para bana bir ömür yeter!",
+            action: "sellAll",
+            stressDelta: -40,
+            asset: "Lüks Daire + Nakit",
+            log: "2013: Tüm BTC'leri satıp erken emekli oldun.",
+            outcomeTitle: "Mahallenin Yeni Zengini Oldun!",
+            outcomeText: "Tüm BTC'leri nakde çevirdin. Altında sıfır araba, cebinde nakit var. Artık senin için hayat bayram!"
+          }
+        ]
+      },
+      cashedOut: {
+        title: "Erken Çıktın ama Bitcoin $420 Oldu!",
+        desc: "Sen 2011'de $2'dan satıp çıkmıştın. Şimdi haberlerde Bitcoin'in $1,150'yi görüp $420'ye düştüğünü izliyorsun. Satmasaydın bugün servetin yarım milyon dolardı!",
+        psych: "İç sesin: 'Sadece 2 yıl daha sabretseydim bugün kendi evimi alıyordum...'",
+        choices: [
+          {
+            text: "Pişmanlıktan kafayı yeme, cebindeki paraya şükret",
+            action: "hold",
+            stressDelta: 20,
+            log: "2013: Yükselişi dışarıdan pişmanlıkla izledin.",
+            outcomeTitle: "İçin Yana Yana İzledin",
+            outcomeText: "Her Bitcoin haberi çıktığında televizyonun kanalını değiştiriyorsun."
+          },
+          {
+            text: "Dayanamıyorum! Cebindeki nakdin yarısıyla geri al",
+            action: "buyHalfCash",
+            stressDelta: 25,
+            log: "2013: Pişmanlığa yenilip tepeden geri alım yaptın.",
+            outcomeTitle: "Çok Daha Pahalıdan Geri Girdin",
+            outcomeText: "Eskiden 1,250 BTC'n vardı, şimdi aynı parayla sadece birkaç tane alabildin. Olsun, yine oyundasın!"
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Dışarıdan İzlemek: Kaçan Büyük Balık",
+        desc: "Cüzdanın boş. Geçen ay arkadaş ortamında biri 'Bitcoin 1,000 dolar olmuş' deyince yutkundun. 2010'daki o 1,250 BTC aklına geldikçe miden kasılıyor.",
+        psych: "Kankan: 'Kanka sen 2010'da almıştın ya, duruyor mu onlar?'",
+        choices: [
+          {
+            text: "'Yok ya onları çoktan sattım' deyip konuyu kapat",
+            action: "hold",
+            stressDelta: 20,
+            log: "2013: Arkadaşlarına 'çoktan sattım' deyip geçiştirdin.",
+            outcomeTitle: "Acı Tebessüm",
+            outcomeText: "O akşam eve yürürken hayatının en büyük fırsatını kaçırdığını düşündün."
+          },
+          {
+            text: "Maaşından $420 biriktirdin, bari 1 BTC alayım de",
+            action: "buySmall420",
+            stressDelta: 15,
+            log: "2013: Dişinden tırnağından artırıp 1 BTC aldın.",
+            outcomeTitle: "1 Tam Bitcoin'in Oldu!",
+            outcomeText: "Eskisi gibi binlerce değil ama artık 1 tam Bitcoin'in var. Hiç yoktan iyidir!"
+          }
+        ]
+      }
+    },
+    {
+      date: "ŞUBAT 2014",
+      price: 310,
+      changeTag: "Mt. Gox İflas Etti (-73%)",
+      isDrop: true,
+      points: [34, 38, 42, 48, 52, 56],
+      inMarket: {
+        title: "Borsa Battı: 'Bitcoin Resmen Öldü' Manşetleri",
+        desc: "Dünyanın en büyük borsası Mt. Gox 850.000 BTC kaybederek kepenk kapattı. Aylardır tek bir yeşil gün bile yok, herkes kriptoyu terk ediyor.",
+        psych: "İç sesin: 'Bütün uzmanlar bitti diyor. Sıfırlanmadan kalanı kurtarsam mı?'",
+        choices: [
+          {
+            text: "Korkuyla elindekinin yarısını (%50) sat",
+            action: "sellHalf",
+            stressDelta: -10,
+            log: "2014: Mt. Gox krizinde korkup %50 sattın.",
+            outcomeTitle: "Yarı Yarıya Küçüldün",
+            outcomeText: "En azından tamamı batarsa sıfırlanmam diyerek elindekinin yarısını nakde çevirdin."
+          },
+          {
+            text: "Cüzdanı soğuk depoya çek, ölü taklidi yap (HODL)",
+            action: "hold",
+            stressDelta: 15,
+            log: "2014: Ayı piyasasında ölü taklidi yapıp bekledin.",
+            outcomeTitle: "Kış Uykusuna Yattın",
+            outcomeText: "Fiyatlara bakmayı bıraktın, kendi işine gücüne odaklandın."
+          },
+          {
+            text: "Battım ben! Hepsini sat ve bu defteri kapat",
+            action: "sellAll",
+            stressDelta: -20,
+            log: "2014: 'Bitcoin öldü' haberlerine inanıp hepsini sattın.",
+            outcomeTitle: "Havlu Attın!",
+            outcomeText: "Borsaların batışına daha fazla dayanamadın ve elindeki son BTC'leri de sattın."
+          }
+        ]
+      },
+      cashedOut: {
+        title: "Oh Be! Mt. Gox Battı, İyi Ki Satmışım!",
+        desc: "Sen nakde geçtikten sonra dünyanın en büyük borsası battı ve fiyat $310'a çakıldı. Televizyonda uzmanlar 'Kripto para deneyi bitti' diyor.",
+        psych: "İç sesin: 'Tam zamanında kaçmışım! Ben bu işi biliyorum.'",
+        choices: [
+          {
+            text: "Nakit kraldır! Paranı mevduatta tutup keyfine bak",
+            action: "hold",
+            stressDelta: -15,
+            log: "2014: Krizde nakitte kalmanın keyfini sürdün.",
+            outcomeTitle: "Zafer Turu",
+            outcomeText: "Etrafındaki herkese ne kadar doğru bir karar verdiğini anlatıyorsun."
+          },
+          {
+            text: "Herkes korkarken fırsat bu fırsat deyip nakdin %30'uyla al",
+            action: "buy30Cash",
+            stressDelta: 15,
+            log: "2014: Herkes kaçarken %30 nakitle dipten topladın.",
+            outcomeTitle: "Cesur Hamle!",
+            outcomeText: "Haberler 'öldü' derken sen sessizce dipten mal topladın."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Enişten Haklı Çıktı: 'Ben Sana Demiştim'",
+        desc: "Pazar kahvaltısında enişten gazeteyi gösterip gülüyor: 'Bak senin o sanal paranın borsası batmış, iyi ki zamanında çıkmışsın.'",
+        psych: "İç sesin: 'Acaba gerçekten bitti mi, yoksa herkes bitti derken mi başlıyor?'",
+        choices: [
+          {
+            text: "Enişteni onayla, bir daha adını bile anma",
+            action: "hold",
+            stressDelta: -5,
+            log: "2014: Enişteni haklı bulup kriptoyu tamamen sildin.",
+            outcomeTitle: "Sıradan Hayat Devam Ediyor",
+            outcomeText: "Maaşlı işine odaklandın, artık grafik falan takip etmiyorsun."
+          },
+          {
+            text: "Çaktırmadan $310 atıp 1 BTC köşeye koy",
+            action: "buySmall310",
+            stressDelta: 10,
+            log: "2014: Dipte gizlice 1 BTC daha aldın.",
+            outcomeTitle: "Sessiz Geri Dönüş",
+            outcomeText: "Kimseye söylemeden kenara 1 BTC attın."
+          }
+        ]
+      }
+    },
+    {
+      date: "ARALIK 2017",
+      price: 19500,
+      changeTag: "Tarihi Boğa Zirvesi (+6,190%)",
+      isDrop: false,
+      points: [54, 49, 43, 31, 17, 5],
+      inMarket: {
+        title: "Berberin Bile Sana Hangi Coini Alacağını Soruyor!",
+        desc: "Ana haber bültenleri her akşam Bitcoin veriyor. Hesabın milyon dolarları aştı! Mahalle bakkalı bile kredi çekip coin alıyor, herkes '100 bin dolar olacak' diyor.",
+        psych: "İç sesin: 'Ya burası zirveyse ve yine %80 düşerse? Ama ya 100 bin dolara giderse?'",
+        choices: [
+          {
+            text: "%30'unu sat, ömür boyu yetecek serveti cebe indir",
+            action: "sell30",
+            stressDelta: -25,
+            asset: "Milyoner Statüsü + Villa",
+            log: "2017: Zirvede %30 akıllı kâr realizasyonu yaptın.",
+            outcomeTitle: "Hayatın Değişti!",
+            outcomeText: "Hem milyonlarca doları banka hesabına çektin hem de içeride hâlâ büyük bir hazine bıraktın."
+          },
+          {
+            text: "Hedef $100K! Tek bir satoshi bile satma (HODL)",
+            action: "hold",
+            stressDelta: 20,
+            log: "2017: Zirvede coşkuya kapılıp hiç satmadın.",
+            outcomeTitle: "Ekrandaki Milyonları İzliyorsun",
+            outcomeText: "Kendini dünyanın en zeki yatırımcısı gibi hissediyorsun. Ama fırtına yaklaşıyor..."
+          },
+          {
+            text: "Zirve burası! Tamamını nakde çevir ve çık",
+            action: "sellAll",
+            stressDelta: -40,
+            asset: "Tam Finansal Özgürlük",
+            log: "2017: Zirvede tüm BTC'lerini nakde çevirdin.",
+            outcomeTitle: "Kusursuz Zamanlama!",
+            outcomeText: "Berberin bile coin sorduğu gün her şeyi satıp nakde geçtin. Gerçek bir profesyonel hamlesi!"
+          }
+        ]
+      },
+      cashedOut: {
+        title: "Sokaktaki Herkes Milyoner Oldu, Sen İzliyorsun!",
+        desc: "Bitcoin $19,500 oldu! Eskiden seninle dalga geçen arkadaşın bile 3 katı para kazandı. Instagram'da herkes araba anahtarı paylaşıyor.",
+        psych: "İç sesin: 'Ben zamanında aldım ama erken sattım! Tren kaçmadan ben de geri gireyim!'",
+        choices: [
+          {
+            text: "Coşkuya kapılma! Berber konuşuyorsa zirvedir, alma",
+            action: "hold",
+            stressDelta: 15,
+            log: "2017: Çılgınlıkta soğukkanlı kalıp tepeden almadın.",
+            outcomeTitle: "İradene Hakim Oldun",
+            outcomeText: "Herkes saldırırken sen ellerini cebine sokup bekledin."
+          },
+          {
+            text: "FOMO'ya yenildin! Nakdin %80'iyle $19,500'dan geri dal",
+            action: "buy80Cash",
+            stressDelta: 35,
+            log: "2017: Zirvede FOMO'ya yenilip tepeden alım yaptın.",
+            outcomeTitle: "Tam Tepeden İçeri Girdin!",
+            outcomeText: "Alım tuşuna bastığın hafta piyasa tepetaklak dönmeye başladı..."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Televizyonda 'Bitcoin 20 Bin Dolar' Haberleri",
+        desc: "Cüzdanın bomboş. Akşam haberlerinde 2010'da $100 yatıranların bugün multi-milyoner olduğu hesaplanıyor. Boğazın düğümleniyor.",
+        psych: "İç sesin: 'O kişi ben olacaktım... Şimdi kredi çekip girsem mi?'",
+        choices: [
+          {
+            text: "Kredi çekip tepeden batma, sabret ve izle",
+            action: "hold",
+            stressDelta: 25,
+            log: "2017: Zirvede kredi çekip girme hatasına düşmedin.",
+            outcomeTitle: "En Azından Borca Girmedin",
+            outcomeText: "İçin yansa da son kuruşunu tepede yakmadın."
+          },
+          {
+            text: "Çılgınlık yapıp birikmiş $1,950'ınla 0.1 BTC al",
+            action: "buySmall1950",
+            stressDelta: 30,
+            log: "2017: Zirvede dayanamayıp tepeden 0.1 BTC aldın.",
+            outcomeTitle: "Zirve Yolcusu Oldun",
+            outcomeText: "Tam herkesin sattığı yerde sen alım yaptın."
+          }
+        ]
+      }
+    },
+    {
+      date: "ARALIK 2018",
+      price: 3200,
+      changeTag: "1 Yıllık Kripto Kışı (-84%)",
+      isDrop: true,
+      points: [7, 19, 31, 43, 50, 56],
+      inMarket: {
+        title: "Büyük Depresyon: Uygulamayı En Arka Klasöre Gizledin",
+        desc: "Geçen yıl milyon dolarlar gören hesabın %84 eridi. 12 aydır tek bir yükseliş yok. Arkadaş ortamında kripto kelimesi açılınca miden kasılıyor.",
+        psych: "İç sesin: 'Geçen yıl satsaydın krallar gibi yaşıyordun. Kendi elinle servetini yaktın!'",
+        choices: [
+          {
+            text: "Psikolojim bitti, kalanın %50'sini sat",
+            action: "sellHalf",
+            stressDelta: -15,
+            log: "2018: Dipte pişmanlığa yenilip %50 sattın.",
+            outcomeTitle: "Zararın Yarısını Realize Ettin",
+            outcomeText: "Acıyı azaltmak için elindekinin yarısını tam dip fiyattan verdin."
+          },
+          {
+            text: "Uygulamayı telefondan sil, 2 yıl bakma (HODL)",
+            action: "hold",
+            stressDelta: -5,
+            log: "2018: Kışta uygulamayı silip ekranı kapattın.",
+            outcomeTitle: "Zihinsel Detoks",
+            outcomeText: "Fiyatlara bakmayı kesince stresin yavaş yavaş azalmaya başladı."
+          },
+          {
+            text: "Battık, sıfırlanmadan tamamını sat ve çık!",
+            action: "sellAll",
+            stressDelta: -30,
+            log: "2018: Dipte 'battık' deyip her şeyi sattın.",
+            outcomeTitle: "Tam Dipte Havlu Attın!",
+            outcomeText: "1 yıllık düşüş iradeni kırdı ve tam dibin görüldüğü gün tüm malını sattın."
+          }
+        ]
+      },
+      cashedOut: {
+        title: "Herkes Batarken Sen Kârda Oturuyorsun!",
+        desc: "2017'de tepeden alan herkes %84 zararda ağlıyor. Sen ise nakitte güvendesin. Piyasa tamamen ölü ve kimse Bitcoin'in yüzüne bakmıyor.",
+        psych: "İç sesin: 'Herkes ağlarken ucuza toplama zamanı gelmiş olabilir mi?'",
+        choices: [
+          {
+            text: "Bulaşma, nakdin keyfini çıkarmaya devam et",
+            action: "hold",
+            stressDelta: -10,
+            log: "2018: Kışta nakitte kalmaya devam ettin.",
+            outcomeTitle: "Huzurlu Bekleyiş",
+            outcomeText: "Kripto kışını sıcacık evinde, sıfır stresle geçiriyorsun."
+          },
+          {
+            text: "Akıllı para hareketi: Nakdin %40'ıyla $3,200'dan topla",
+            action: "buy40Cash",
+            stressDelta: 15,
+            log: "2018: Dipte nakdin %40'ıyla ucuza BTC topladın.",
+            outcomeTitle: "Balina Gibi Davrandın!",
+            outcomeText: "Herkes nefret ederken sen sessizce dipten malını koydun."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Piyasa Çöktü, Herkes Kriptoya Küfür Ediyor",
+        desc: "Geçen yıl hava atan arkadaşın şimdi arabasını satıp borç ödüyor. Bitcoin $3,200'a kadar düştü. Sen ise dışarıda olduğun için en azından geçen yılki çöküşü yaşamadın.",
+        psych: "İç sesin: 'Şu an fiyat çok ucuz, küçük bir miktar atsam mı?'",
+        choices: [
+          {
+            text: "Uzak dur, benim sinirlerim kaldırmıyor",
+            action: "hold",
+            stressDelta: -5,
+            log: "2018: Kriptodan uzak durmaya devam ettin.",
+            outcomeTitle: "Kafan Rahat",
+            outcomeText: "Stres yok, grafik yok, gece uykusuzluğu yok."
+          },
+          {
+            text: "Maaşından $640 ayırıp 0.2 BTC al",
+            action: "buySmall640",
+            stressDelta: 10,
+            log: "2018: Dipte $640 ile 0.2 BTC alarak geri döndün.",
+            outcomeTitle: "Dipten Küçük Başlangıç",
+            outcomeText: "Kimseye söylemeden yeniden trene bindin."
+          }
+        ]
+      }
+    },
+    {
+      date: "MART 2020",
+      price: 3850,
+      changeTag: "Pandemi Kara Perşembesi (-50%)",
+      isDrop: true,
+      points: [32, 28, 25, 22, 24, 56],
+      inMarket: {
+        title: "Dünya Durdu: Markette Makarna Kuyruğu, Ekranda %50 Çöküş!",
+        desc: "Küresel salgın ilan edildi, sokağa çıkma yasakları başladı. Tek bir günde fiyat yarı yarıya düştü. Herkes nakit stokluyor, belirsizlik zirvede.",
+        psych: "İç sesin: 'Dünya ekonomisi çöküyor, yarın ne olacağı belli değil, nakde geç!'",
+        choices: [
+          {
+            text: "Acil durum güvencesi için %25 sat",
+            action: "sell25",
+            stressDelta: -15,
+            log: "2020: Pandemi paniğinde %25 nakde geçtin.",
+            outcomeTitle: "Güvenlik Yastığı Oluşturdun",
+            outcomeText: "Evde ve bankada acil durum nakdin hazır, kalan BTC'lerle yola devam ediyorsun."
+          },
+          {
+            text: "Kriz anında panik satışı yapma, evde otur ve bekle",
+            action: "hold",
+            stressDelta: 25,
+            log: "2020: Kara Perşembe'de yerinden kıpırdamadın.",
+            outcomeTitle: "Fırtınanın Geçmesini Bekledin",
+            outcomeText: "Merkez bankaları para basmaya başlarken sen elindeki varlığa sahip çıktın."
+          },
+          {
+            text: "Kıyamet kopuyor! Tamamını sat ve nakde kaç",
+            action: "sellAll",
+            stressDelta: -30,
+            log: "2020: Pandemi dibinde panikle tüm BTC'leri sattın.",
+            outcomeTitle: "Panikle Nakde Kaçtın!",
+            outcomeText: "Tam para basma döneminin arifesinde elindeki her şeyi sattın."
+          }
+        ]
+      },
+      cashedOut: {
+        title: "Pandemi Çöküşü: Her Şey Yarı Fiyatına Düştü!",
+        desc: "Salgın paniğiyle Bitcoin bir günde $3,850'a çakıldı. Devletler trilyonlarca dolar para basacağını açıklıyor.",
+        psych: "İç sesin: 'Basılan bu paralar enflasyon yaratacak, Bitcoin patlayabilir!'",
+        choices: [
+          {
+            text: "Salgın var, nakit en iyisidir deyip bekle",
+            action: "hold",
+            stressDelta: 0,
+            log: "2020: Pandemide nakitte beklemeyi seçtin.",
+            outcomeTitle: "Güvenli Limanda Kaldın",
+            outcomeText: "Nakit paranla karantina günlerini rahatça geçiriyorsun."
+          },
+          {
+            text: "Nakdin %50'siyle pandemi dibinden alım yap",
+            action: "buy50Cash",
+            stressDelta: 20,
+            log: "2020: Pandemi dibinde nakdin yarısıyla oyuna girdin.",
+            outcomeTitle: "Tarihi Fırsatı Yakaladın!",
+            outcomeText: "Herkes makarna stoklarken sen dipten Bitcoin stokladın."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Karantina Günleri ve Tarihi Çöküş",
+        desc: "Evde karantinadasın. Haberlerde borsaların ve Bitcoin'in %50 çakıldığını izliyorsun. Kenarda küçük bir acil durum paran var.",
+        psych: "İç sesin: 'Bu parayı atarsam ya batarsam ama ya bu son şansımsa?'",
+        choices: [
+          {
+            text: "Salgın gününde riske girme, paran cebinde kalsın",
+            action: "hold",
+            stressDelta: 0,
+            log: "2020: Pandemide risk almayıp paranı korudun.",
+            outcomeTitle: "Tedbirli Davrandın",
+            outcomeText: "Zor günlerde nakdini harcamayıp kendini güvende tuttun."
+          },
+          {
+            text: "$770 riske at ve 0.2 BTC al",
+            action: "buySmall770",
+            stressDelta: 15,
+            log: "2020: Pandemi dibinde $770 ile 0.2 BTC aldın.",
+            outcomeTitle: "Cesur Karantina Hamlesi",
+            outcomeText: "Evde otururken geleceğe küçük bir bilet aldın."
+          }
+        ]
+      }
+    },
+    {
+      date: "KASIM 2021",
+      price: 69000,
+      changeTag: "69.000 Dolar Rekoru (+1,690%)",
+      isDrop: false,
+      points: [54, 42, 22, 14, 18, 5],
+      inMarket: {
+        title: "Instagram'da Herkes Dubai'den Hikaye Atıyor!",
+        desc: "Dev şirketler ve ülkeler Bitcoin alıyor. Fiyat $69,000! Çevrendeki herkes lüks araba galerilerinin kapısında. Hesabındaki servet akıl almaz boyutta.",
+        psych: "Çevren: 'Bu parayı mezara mı götüreceksin? Çek hepsini de hayatını yaşa!'",
+        choices: [
+          {
+            text: "%25'ini sat, ömür boyu yetecek lüksü garantile",
+            action: "sell25",
+            stressDelta: -25,
+            asset: "Yat + Villa + Finansal Özgürlük",
+            log: "2021: Zirvede %25 satıp hayatını garantiye aldın.",
+            outcomeTitle: "Krallar Gibi Yaşam Başladı!",
+            outcomeText: "Hem rüyalarındaki hayatı kurdun hem de içeride devasa bir BTC rezervi bıraktın."
+          },
+          {
+            text: "Süper döngüye inan, tek kuruş bozdurma (HODL)",
+            action: "hold",
+            stressDelta: 15,
+            log: "2021: Zirvede hiç satmadan devam ettin.",
+            outcomeTitle: "Tam Bir İnanç Abidesi",
+            outcomeText: "Fiyatın 100 bin doları geçeceğine eminsin, ekranı izliyorsun."
+          },
+          {
+            text: "Zirve burası! Tamamını sat ve oyunu bitir",
+            action: "sellAll",
+            stressDelta: -40,
+            asset: "Multi-Milyoner Emeklilik",
+            log: "2021: Zirvede tüm BTC'leri satıp zirvede bıraktın.",
+            outcomeTitle: "Zirvede Bıraktın!",
+            outcomeText: "Tam $69,000 rekorunda tüm BTC'leri nakde çevirdin. Efsane bir çıkış!"
+          }
+        ]
+      },
+      cashedOut: {
+        title: "Bitcoin 69.000 Dolar Oldu! Pişmanlık Zirvede",
+        desc: "Sen erken çıkmıştın ama fiyat $69,000'a uçtu! Kuzenin bile geçen yıl aldığı coinlerle altına son model cip çekti.",
+        psych: "Kuzenin: 'Abi sen zamanında almıştın, satmasaydın şimdi adan vardı adan!'",
+        choices: [
+          {
+            text: "Kuzenine gülümse ve tepeden alım tuzağına düşme",
+            action: "hold",
+            stressDelta: 20,
+            log: "2021: Zirvede kuzeninin gazına gelip tepeden almadın.",
+            outcomeTitle: "Zor Ama Doğru Sabır",
+            outcomeText: "İçin cız etse de coşkunun tam ortasında mal almadın."
+          },
+          {
+            text: "Kuzenimin altında cip var benim yok! Nakdin %80'iyle al",
+            action: "buy80Cash",
+            stressDelta: 35,
+            log: "2021: Zirvede kuzenini kıskanıp tepeden alım yaptın.",
+            outcomeTitle: "Kıskançlık Alımı!",
+            outcomeText: "Tam $69,000 tepesinde alım yaptın ve ertesi hafta piyasa çökmeye başladı..."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Her Yerde Kripto Reklamları ve 69 Bin Dolar",
+        desc: "Metrobüste, televizyonda, maç yayınlarında bile kripto reklamı var. Sen ise dışarıdan bakıyorsun. 2010'daki 1,250 BTC'nin bugünkü değeri tam 86 milyon dolar!",
+        psych: "İç sesin: '86 milyon dolar... Bir ömür çalışsam kazanamam.'",
+        choices: [
+          {
+            text: "Kaderine razı ol, tepeden içeri atlama",
+            action: "hold",
+            stressDelta: 25,
+            log: "2021: Zirvede acı içinde izledin ama tepeden almadın.",
+            outcomeTitle: "Acı Gerçeklerle Yüzleşme",
+            outcomeText: "Hesap makinesinde '1250 x 69000' yazıp ekranı kapattın."
+          },
+          {
+            text: "Son birikmiş $3,450 ile 0.05 BTC al",
+            action: "buySmall3450",
+            stressDelta: 30,
+            log: "2021: Zirvede dayanamayıp tepeden 0.05 BTC aldın.",
+            outcomeTitle: "Tepeden Yakalandın!",
+            outcomeText: "Aldığın gün piyasa aşağı dönmeye başladı."
+          }
+        ]
+      }
+    },
+    {
+      date: "KASIM 2022",
+      price: 15800,
+      changeTag: "FTX Borsa Skandalı (-77%)",
+      isDrop: true,
+      points: [8, 22, 34, 40, 44, 56],
+      inMarket: {
+        title: "Dev Borsa FTX Bir Gecede Battı!",
+        desc: "Sektörün en güvenilir sanılan borsası FTX iflas etti, kurucusu tutuklandı. Milyarlarca dolar buhar oldu, fiyat $15,800'a çakıldı.",
+        psych: "İç sesin: '12 yıldır bekledin ama bu sefer sektör gerçekten içeriden çürüdü...'",
+        choices: [
+          {
+            text: "Artık yoruldum, kalanın %50'sini sat",
+            action: "sellHalf",
+            stressDelta: -15,
+            log: "2022: FTX krizinde yorulup %50 sattın.",
+            outcomeTitle: "Yorgunluk Satışı",
+            outcomeText: "Stresi azaltmak için elindekinin yarısını daha verdin."
+          },
+          {
+            text: "Borsalar batar, Bitcoin kalır de ve soğuk cüzdanda tut",
+            action: "hold",
+            stressDelta: 20,
+            log: "2022: FTX fırtınasında soğukkanlılıkla bekledin.",
+            outcomeTitle: "Çelik Gibi Sinirler",
+            outcomeText: "Kendi cüzdanındaki Bitcoin'in kimseye borcu olmadığını biliyorsun."
+          },
+          {
+            text: "Bu iş bitti! Kalan hepsini sat ve kurtul",
+            action: "sellAll",
+            stressDelta: -25,
+            log: "2022: FTX krizinde pes edip tüm BTC'leri sattın.",
+            outcomeTitle: "Son Düzlükte Pes Ettin!",
+            outcomeText: "Büyük kurumsal yükselişten hemen önce elindeki tüm malı sattın."
+          }
+        ]
+      },
+      cashedOut: {
+        title: "FTX Battı! Kuzenin Cipi Satılığa Çıkardı",
+        desc: "Geçen yıl sana hava atan kuzenin tüm parasını batan borsada bıraktı ve cipini satılığa çıkardı. Sen ise nakitte güvendesin.",
+        psych: "İç sesin: 'Kriz anları en ucuz alım yeridir, nakdin bir kısmıyla girsem mi?'",
+        choices: [
+          {
+            text: "Ortada borsa kalmadı, nakitte kalmaya devam et",
+            action: "hold",
+            stressDelta: -10,
+            log: "2022: FTX krizinde nakitte güvende kaldın.",
+            outcomeTitle: "Güvenli Liman",
+            outcomeText: "Kuzenin derdine ortak olup kendi paranı korudun."
+          },
+          {
+            text: "Nakdin %40'ıyla $15,800 dibinden BTC al",
+            action: "buy40Cash",
+            stressDelta: 15,
+            log: "2022: FTX dibinde nakdin %40'ıyla alım yaptın.",
+            outcomeTitle: "Kriz Fırsatçısı!",
+            outcomeText: "Herkes kaçarken sen yine dipten malını topladın."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Haberlerde Yine İflaslar: 'Kripto Çöktü'",
+        desc: "FTX borsası battı, fiyat $15,800'a düştü. Etrafındaki herkes 'İyi ki bulaşmamışız' diyor.",
+        psych: "İç sesin: 'Acaba bu son dip mi?'",
+        choices: [
+          {
+            text: "Uzak dur, kendi işine bak",
+            action: "hold",
+            stressDelta: 0,
+            log: "2022: Kriptodan uzak durmaya devam ettin.",
+            outcomeTitle: "Sakin Hayat",
+            outcomeText: "Piyasa haberlerine bakmadan hayatına devam ediyorsun."
+          },
+          {
+            text: "$1,580 ile 0.1 BTC al ve unut",
+            action: "buySmall1580",
+            stressDelta: 10,
+            log: "2022: Dipte $1,580 ile 0.1 BTC aldın.",
+            outcomeTitle: "Son Vagon Bileti",
+            outcomeText: "Küçük ama zamanlaması harika bir alım yaptın."
+          }
+        ]
+      }
+    },
+    {
+      date: "2024 – 2025",
+      price: 88000,
+      changeTag: "Dev Fonlar Oyunda ($88,000)",
+      isDrop: false,
+      points: [52, 44, 34, 24, 14, 6],
+      inMarket: {
+        title: "Dünyanın En Büyük Fonları ve Devletler Bitcoin Alıyor!",
+        desc: "Artık kimse 'dolandırıcılık' demiyor. ABD'de dev ETF'ler onaylandı, kahvehanede bile emekli dayılar ETF konuşuyor. Fiyat $88,000!",
+        psych: "İç sesin: '15 yıl önce internet kafede aldığın şey artık dünyanın en büyük varlıklarından biri...'",
+        choices: [
+          {
+            text: "%15'ini satıp keyif parası ayır, kalanıyla finale yürü",
+            action: "sell15",
+            stressDelta: -20,
+            log: "2025: Zirvede %15 kâr alıp keyfine baktın.",
+            outcomeTitle: "Hem Keyif Hem Zirve",
+            outcomeText: "Cebine milyonlar girdi, kalan BTC'lerle 2026 finaline hazırsın."
+          },
+          {
+            text: "Sonuna kadar buradayım! Hiç satma (HODL)",
+            action: "hold",
+            stressDelta: 5,
+            log: "2025: Devletler alırken tek satoshi satmadın.",
+            outcomeTitle: "Tarihe Tanıklık Ediyorsun",
+            outcomeText: "2010'dan beri sabreden o efsane azınlığın içindesin."
+          }
+        ]
+      },
+      cashedOut: {
+        title: "Devletler Alıyor, Fiyat $88,000 Oldu!",
+        desc: "Bir zamanlar 'sanal oyuncak' denen şeyi artık dünyanın en büyük fonları alıyor. Sen ise nakitte bekliyorsun.",
+        psych: "İç sesin: 'Keşke hepsini satmasaydım, en azından birazını bıraksaydım...'",
+        choices: [
+          {
+            text: "Sağlık olsun de, 2026 final karnemi görmek istiyorum",
+            action: "hold",
+            stressDelta: 10,
+            log: "2025: Yükselişi dışarıdan kabul ederek izledin.",
+            outcomeTitle: "Olgun Kabulleniş",
+            outcomeText: "Kazandığın paraya odaklanıp büyük finale doğru ilerliyorsun."
+          },
+          {
+            text: "Son bir hamle: Nakdin %50'siyle $88,000'dan gir",
+            action: "buy50Cash",
+            stressDelta: 20,
+            log: "2025: $88,000 seviyesinden yeniden alım yaptın.",
+            outcomeTitle: "Kurumsal Trene Bindin",
+            outcomeText: "Yüksek fiyattan da olsa yeniden oyuna dahil oldun."
+          }
+        ]
+      },
+      brokeOut: {
+        title: "Kahvehanede Bile Bitcoin Konuşuluyor ($88,000)",
+        desc: "2010'da seninle dalga geçen arkadaşın bile emeklilik fonundan Bitcoin almış. Sen ise 15 yıl önceki hikâyeni anlatıp duruyorsun.",
+        psych: "Kankan: 'Kanka sen 2010'da 1,250 tane almıştın değil mi? Vay be...'",
+        choices: [
+          {
+            text: "'Nasip değilmiş' deyip 2026 finaline geç",
+            action: "hold",
+            stressDelta: 15,
+            log: "2025: 'Nasip değilmiş' deyip yoluna devam ettin.",
+            outcomeTitle: "Acı Tatlı Bir Hatıra",
+            outcomeText: "Artık bu hikâyeyi torunlarına anlatacaksın."
+          }
+        ]
+      }
+    },
+    {
+      date: "2026 // FİNAL",
+      price: 95000,
+      changeTag: "2026 Yüzleşmesi ($95,000)",
+      isDrop: false,
+      points: [54, 45, 36, 26, 15, 5],
+      inMarket: {
+        title: "16 Yıllık Yolculuğun Sonu: 2026!",
+        desc: "Temmuz 2010'da $100 ile başlayan serüven 2026 yılına ulaştı. Bakalım psikolojin seni nereye getirdi?",
+        psych: "Hesaplaşma vakti.",
+        choices: [
+          {
+            text: "Yatırımcı Karnemi & Gazete Kupürümü Oluştur →",
+            action: "finish",
+            stressDelta: 0,
+            log: "2026: Büyük finale ulaştın.",
+            outcomeTitle: "",
+            outcomeText: ""
+          }
+        ]
+      },
+      cashedOut: {
+        title: "16 Yıllık Yolculuğun Sonu: 2026!",
+        desc: "Erken çıktın, nakde geçtin, belki geri döndün. Şimdi elindeki nakit ve varlıklarla 2026 yılındasın.",
+        psych: "Bakalım hiç dokunmasaydın ne olacaktı, sen ne yaptın?",
+        choices: [
+          {
+            text: "Yatırımcı Karnemi & Gazete Kupürümü Oluştur →",
+            action: "finish",
+            stressDelta: 0,
+            log: "2026: Büyük finale ulaştın.",
+            outcomeTitle: "",
+            outcomeText: ""
+          }
+        ]
+      },
+      brokeOut: {
+        title: "16 Yıllık Yolculuğun Sonu: 2026!",
+        desc: "Yolun başında veya ortasında havlu attın, dışarıdan izledin. Şimdi 2026 yılında gerçeklerle yüzleşme zamanı.",
+        psych: "Bakalım sabredenler ne kazandı, sen nerede elendin?",
+        choices: [
+          {
+            text: "Yatırımcı Karnemi & Gazete Kupürümü Oluştur →",
+            action: "finish",
+            stressDelta: 0,
+            log: "2026: Büyük finale ulaştın.",
+            outcomeTitle: "",
+            outcomeText: ""
+          }
+        ]
+      }
+    }
+  ];
+
+  // --- OYUN DURUMU ---
+  let state = {
+    step: 0,
+    btc: CONFIG.initialBtc,
+    cash: 0,
+    stress: 10,
+    asset: "Öğrenci Evi",
+    logs: [],
+    panicSold: false
+  };
+
+  function formatMoney(num) {
+    if (num >= 1000000) {
+      return "$" + (num / 1000000).toFixed(2) + "M";
+    }
+    return "$" + Math.round(num).toLocaleString("en-US");
+  }
+
+  function animateValue(el, targetNum) {
+    const startNum = parseFloat(el.dataset.raw || "0");
+    el.dataset.raw = targetNum;
+    const duration = 350;
+    const startTime = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = startNum + (targetNum - startNum) * ease;
+      el.textContent = formatMoney(current);
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = formatMoney(targetNum);
+    }
+    requestAnimationFrame(update);
+  }
+
+  function getPlayerMode() {
+    if (state.btc > 0.001) return "inMarket";
+    if (state.cash >= 500) return "cashedOut";
+    return "brokeOut";
+  }
+
+  function renderTimeline() {
+    const bar = document.getElementById("timelineBar");
+    bar.innerHTML = "";
+    for (let i = 0; i < SCENARIOS.length; i++) {
+      const seg = document.createElement("div");
+      seg.className = "timeline-seg" + (i < state.step ? " done" : i === state.step ? " active" : "");
+      bar.appendChild(seg);
+    }
+  }
+
+  function startGame() {
+    unlockAudioSync();
+    if (musicEnabled) {
+      initDarkAmbientMusic();
+      setMusicVolume(true);
+    }
+    playTone("click");
+    state = {
+      step: 0,
+      btc: CONFIG.initialBtc,
+      cash: 0,
+      stress: 10,
+      asset: "Öğrenci Evi",
+      logs: [],
+      panicSold: false
+    };
+    updateMusicTension(10);
+    const netEl = document.getElementById("netWorthDisplay");
+    netEl.dataset.raw = "100";
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("endScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+    renderStep();
+  }
+
+  function restartGame() {
+    startGame();
+  }
+
+  function renderChart(points, isDrop) {
+    const svg = document.getElementById("priceChart");
+    const color = isDrop ? "#9b1c1c" : "#1e5631";
+    const gradId = isDrop ? "areaGradRed" : "areaGradGreen";
+    const stepX = 300 / (points.length - 1);
+    const lineD = points.map((y, i) => `${i === 0 ? "M" : "L"} ${i * stepX} ${y}`).join(" ");
+    const areaD = `${lineD} L 300 60 L 0 60 Z`;
+    const lastY = points[points.length - 1];
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${color}" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="${color}" stop-opacity="0.0" />
+        </linearGradient>
+      </defs>
+      <line x1="0" y1="15" x2="300" y2="15" stroke="rgba(44,34,25,0.16)" stroke-dasharray="3 3" />
+      <line x1="0" y1="35" x2="300" y2="35" stroke="rgba(44,34,25,0.16)" stroke-dasharray="3 3" />
+      <path d="${areaD}" fill="url(#${gradId})" />
+      <path d="${lineD}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="300" cy="${lastY}" r="4" fill="${color}" class="pulse-circle" />
+      <circle cx="300" cy="${lastY}" r="4" fill="${color}" />
+    `;
+  }
+
+  function renderStep() {
+    const current = SCENARIOS[state.step];
+    const mode = getPlayerMode();
+    const activeData = current[mode] || current.inMarket;
+    const netWorth = state.btc * current.price + state.cash;
+
+    renderTimeline();
+    updateMusicTension(state.stress);
+
+    document.getElementById("decisionView").classList.remove("hidden");
+    document.getElementById("outcomeView").classList.add("hidden");
+
+    document.getElementById("stepDate").textContent = `● ${current.date}`;
+    document.getElementById("stepCounter").textContent = `SAYFA ${state.step + 1} / ${SCENARIOS.length}`;
+    document.getElementById("btcDisplay").textContent = `${state.btc.toFixed(2)} BTC`;
+    animateValue(document.getElementById("netWorthDisplay"), netWorth);
+    document.getElementById("cashDisplay").textContent = formatMoney(state.cash);
+    document.getElementById("priceDisplay").textContent = `$${current.price.toLocaleString("en-US")}`;
+    document.getElementById("realLifeAsset").textContent = `Hayat: ${state.asset}`;
+
+    const statusBanner = document.getElementById("playerStatusBanner");
+    const scenarioCard = document.getElementById("scenarioCard");
+    scenarioCard.classList.remove("broke-card", "rich-card");
+
+    if (mode === "inMarket") {
+      statusBanner.firstElementChild.innerHTML = `DURUM: <strong style="color:var(--green);">OYUNDA (BTC TUTUYOR)</strong>`;
+    } else if (mode === "cashedOut") {
+      statusBanner.firstElementChild.innerHTML = `DURUM: <strong style="color:var(--blue);">NAKİTTE (KENARDAN İZLİYOR)</strong>`;
+      scenarioCard.classList.add("rich-card");
+    } else {
+      statusBanner.firstElementChild.innerHTML = `DURUM: <strong style="color:var(--red);">DIŞARIDA / BATTI (0 BTC)</strong>`;
+      scenarioCard.classList.add("broke-card");
+    }
+
+    const changeTag = document.getElementById("priceChangeTag");
+    changeTag.textContent = current.changeTag;
+    changeTag.style.color = current.isDrop ? "var(--red)" : "var(--green)";
+
+    const stressFill = document.getElementById("stressFill");
+    const stressText = document.getElementById("stressText");
+    const termBox = document.getElementById("terminalBox");
+    stressFill.style.width = `${state.stress}%`;
+
+    if (state.stress < 40) {
+      stressFill.style.background = "var(--green)";
+      stressText.textContent = `%${state.stress} (Keyfi Yerinde)`;
+      stressText.style.color = "var(--green)";
+      termBox.classList.remove("danger-glow");
+    } else if (state.stress < 75) {
+      stressFill.style.background = "var(--amber)";
+      stressText.textContent = `%${state.stress} (Gergin / Pişman)`;
+      stressText.style.color = "var(--amber)";
+      termBox.classList.remove("danger-glow");
+    } else {
+      stressFill.style.background = "var(--red)";
+      stressText.textContent = `%${state.stress} (KRİTİK EŞİK!)`;
+      stressText.style.color = "var(--red)";
+      termBox.classList.add("danger-glow");
+    }
+
+    renderChart(current.points, current.isDrop);
+
+    document.getElementById("scenarioTitle").textContent = activeData.title;
+    document.getElementById("scenarioDesc").textContent = activeData.desc;
+    document.getElementById("psychNote").textContent = `✉️ ${activeData.psych}`;
+
+    const choicesBox = document.getElementById("choicesContainer");
+    choicesBox.innerHTML = "";
+
+    activeData.choices.forEach(choice => {
+      const btn = document.createElement("button");
+      btn.textContent = choice.text;
+      btn.onclick = () => makeChoice(choice);
+      choicesBox.appendChild(btn);
+    });
+
+    if (mode !== "inMarket" && state.step < SCENARIOS.length - 1 && state.step >= 2) {
+      const earlyBtn = document.createElement("button");
+      earlyBtn.className = "btn-danger-outline";
+      earlyBtn.textContent = "⏭️ Daha fazla izlemek istemiyorum, simülasyonu burada bitir";
+      earlyBtn.onclick = () => {
+        playTone("click");
+        state.logs.push(`${current.date}: İzlemeyi bırakıp erken final yaptın.`);
+        showEndScreen();
+      };
+      choicesBox.appendChild(earlyBtn);
+    }
+  }
+
+  function makeChoice(choice) {
+    const current = SCENARIOS[state.step];
+
+    if (choice.action === "finish") {
+      playTone("cash");
+      showEndScreen();
+      return;
+    }
+
+    const prevBtc = state.btc;
+    const prevCash = state.cash;
+    const prevStress = state.stress;
+
+    let triggeredPanic = false;
+    let outcomeTitle = choice.outcomeTitle;
+    let outcomeText = choice.outcomeText;
+
+    if (choice.action === "sellAll" && state.btc > 0) {
+      state.cash += state.btc * current.price;
+      state.btc = 0;
+      playTone("cash");
+    } else if (choice.action === "sellHalf" && state.btc > 0) {
+      const sold = state.btc * 0.5;
+      state.cash += sold * current.price;
+      state.btc -= sold;
+      playTone("cash");
+    } else if (choice.action === "sell40" && state.btc > 0) {
+      const sold = state.btc * 0.4;
+      state.cash += sold * current.price;
+      state.btc -= sold;
+      playTone("cash");
+    } else if (choice.action === "sell30" && state.btc > 0) {
+      const sold = state.btc * 0.3;
+      state.cash += sold * current.price;
+      state.btc -= sold;
+      playTone("cash");
+    } else if (choice.action === "sell25" && state.btc > 0) {
+      const sold = state.btc * 0.25;
+      state.cash += sold * current.price;
+      state.btc -= sold;
+      playTone("cash");
+    } else if (choice.action === "sell15" && state.btc > 0) {
+      const sold = state.btc * 0.15;
+      state.cash += sold * current.price;
+      state.btc -= sold;
+      playTone("cash");
+    } else if (choice.action === "buyHalfCash" && state.cash > 0) {
+      const spend = state.cash * 0.5;
+      state.btc += spend / current.price;
+      state.cash -= spend;
+      playTone("click");
+    } else if (choice.action === "buy30Cash" && state.cash > 0) {
+      const spend = state.cash * 0.3;
+      state.btc += spend / current.price;
+      state.cash -= spend;
+      playTone("click");
+    } else if (choice.action === "buy40Cash" && state.cash > 0) {
+      const spend = state.cash * 0.4;
+      state.btc += spend / current.price;
+      state.cash -= spend;
+      playTone("click");
+    } else if (choice.action === "buy50Cash" && state.cash > 0) {
+      const spend = state.cash * 0.5;
+      state.btc += spend / current.price;
+      state.cash -= spend;
+      playTone("click");
+    } else if (choice.action === "buy80Cash" && state.cash > 0) {
+      const spend = state.cash * 0.8;
+      state.btc += spend / current.price;
+      state.cash -= spend;
+      playTone("click");
+    } else if (choice.action && choice.action.startsWith("buySmall")) {
+      const usdAmount = parseInt(choice.action.replace("buySmall", ""), 10);
+      if (state.cash >= usdAmount) state.cash -= usdAmount;
+      state.btc += usdAmount / current.price;
+      playTone("click");
+    } else {
+      playTone("click");
+    }
+
+    if (choice.asset) {
+      state.asset = choice.asset;
+    }
+
+    if (state.btc < 0.0001) state.btc = 0;
+
+    state.stress = Math.max(0, Math.min(100, state.stress + choice.stressDelta));
+    updateMusicTension(state.stress);
+    state.logs.push(choice.log);
+
+    if (state.stress >= 100 && state.btc > 0 && state.step < SCENARIOS.length - 1) {
+      const dumpValue = state.btc * current.price;
+      state.cash += dumpValue;
+      state.btc = 0;
+      state.panicSold = true;
+      triggeredPanic = true;
+      playTone("crash");
+
+      const termBox = document.getElementById("terminalBox");
+      termBox.classList.remove("shake");
+      void termBox.offsetWidth;
+      termBox.classList.add("shake");
+
+      outcomeTitle = "⚠️ SİNİR KRİZİ GEÇİRDİN VE BATTIN!";
+      outcomeText = `Stres barın %100'e vurdu! Kalbin küt küt atarken daha fazla dayanamadın ve elindeki tüm BTC'leri ${current.date} tarihindeki dip fiyattan (${formatMoney(dumpValue)}) satıp oyundan düştün! Bundan sonraki yılları dışarıdan izleyeceksin.`;
+      state.logs.push(`PANİK ATAK (${current.date}): Stres %100 oldu, dipte sattın!`);
+    }
+
+    const dBtc = state.btc - prevBtc;
+    const dCash = state.cash - prevCash;
+    const dStress = state.stress - prevStress;
+    const deltasBox = document.getElementById("outcomeDeltas");
+    deltasBox.innerHTML = "";
+
+    if (Math.abs(dBtc) >= 0.01) {
+      const pill = document.createElement("span");
+      pill.className = "delta-pill " + (dBtc > 0 ? "pos" : "neg");
+      pill.textContent = `BTC: ${dBtc > 0 ? "+" : ""}${dBtc.toFixed(2)}`;
+      deltasBox.appendChild(pill);
+    }
+
+    if (Math.abs(dCash) >= 1) {
+      const pill = document.createElement("span");
+      pill.className = "delta-pill " + (dCash > 0 ? "pos" : "neg");
+      pill.textContent = `Nakit: ${dCash > 0 ? "+" : "-"}${formatMoney(Math.abs(dCash))}`;
+      deltasBox.appendChild(pill);
+    }
+
+    const stressPill = document.createElement("span");
+    stressPill.className = "delta-pill " + (dStress < 0 ? "pos" : dStress > 0 ? "neg" : "");
+    stressPill.textContent = `Stres: ${dStress > 0 ? "+" : ""}${dStress}% (Güncel: %${state.stress})`;
+    deltasBox.appendChild(stressPill);
+
+    document.getElementById("decisionView").classList.add("hidden");
+    document.getElementById("outcomeView").classList.remove("hidden");
+
+    const outcomeTag = document.getElementById("outcomeTag");
+    outcomeTag.textContent = triggeredPanic ? "PSİKOLOJİK ÇÖKÜŞ" : `${current.date} // TELGRAF KAYDI`;
+    outcomeTag.style.color = triggeredPanic ? "var(--red)" : "var(--green)";
+
+    document.getElementById("outcomeTitle").textContent = outcomeTitle;
+    document.getElementById("outcomeText").textContent = outcomeText;
+
+    const netWorth = state.btc * current.price + state.cash;
+    document.getElementById("btcDisplay").textContent = `${state.btc.toFixed(2)} BTC`;
+    animateValue(document.getElementById("netWorthDisplay"), netWorth);
+    document.getElementById("cashDisplay").textContent = formatMoney(state.cash);
+
+    const stressFill = document.getElementById("stressFill");
+    const stressText = document.getElementById("stressText");
+    stressFill.style.width = `${state.stress}%`;
+    stressText.textContent = `%${state.stress}`;
+  }
+
+  function proceedNext() {
+    playTone("click");
+    if (state.step < SCENARIOS.length - 1) {
+      state.step++;
+      renderStep();
+    } else {
+      showEndScreen();
+    }
+  }
+
+  // --- CANVAS YARDIMCI FONKSİYONLARI (ESKİ GAZETE KUPÜRÜ ÇİZİMİ) ---
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    const words = text.split(" ");
+    let line = "";
+    let lineCount = 0;
+
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line + words[i] + " ";
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && i > 0) {
+        if (maxLines && lineCount >= maxLines - 1) {
+          let trimmed = line.trim();
+          while (ctx.measureText(trimmed + "...").width > maxWidth && trimmed.length > 0) {
+            trimmed = trimmed.slice(0, -1);
+          }
+          ctx.fillText(trimmed + "...", x, y);
+          return y + lineHeight;
+        }
+        ctx.fillText(line.trim(), x, y);
+        line = words[i] + " ";
+        y += lineHeight;
+        lineCount++;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, y);
+    return y + lineHeight;
+  }
+
+  function generateStoryCard(data) {
+    const canvas = document.getElementById("shareCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = 1080;
+    const H = 1920;
+
+    const ink = "#1c1611";
+    const mutedInk = "#594a3c";
+    const accent = data.isWin ? "#1e5631" : "#9b1c1c";
+    const accentDim = data.isWin ? "rgba(30, 86, 49, 0.12)" : "rgba(155, 28, 28, 0.12)";
+
+    // 1. Eskitilmiş Kâğıt Arka Plan
+    ctx.fillStyle = "#dfd2bc";
+    ctx.fillRect(0, 0, W, H);
+
+    // Hafif vintage kenar gölgesi
+    const rad = ctx.createRadialGradient(W / 2, H / 2, 220, W / 2, H / 2, 1150);
+    rad.addColorStop(0, "rgba(255, 250, 238, 0.45)");
+    rad.addColorStop(1, "rgba(115, 92, 64, 0.28)");
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Ana Gazete Sayfası Çerçevesi (Çift Çizgili)
+    ctx.fillStyle = "#f5ecda";
+    ctx.fillRect(56, 72, 968, 1776);
+
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = ink;
+    ctx.strokeRect(56, 72, 968, 1776);
+
+    ctx.lineWidth = 2;
+    ctx.strokeRect(68, 84, 944, 1752);
+
+    // 3. Gazete Başlığı (Masthead)
+    ctx.font = "bold 24px 'Courier New', monospace";
+    ctx.fillStyle = mutedInk;
+    ctx.fillText("CİLT XVI • ÖZEL ARŞİV BASKISI", 104, 134);
+    ctx.fillText("2010 — 2026", 830, 134);
+
+    ctx.font = "900 44px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = ink;
+    ctx.fillText("KRİPTO POLAT GAZETESİ", 104, 192);
+
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(104, 214);
+    ctx.lineTo(976, 214);
+    ctx.stroke();
+
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(104, 222);
+    ctx.lineTo(976, 222);
+    ctx.stroke();
+
+    // 4. Mürekkep Damgası Rozet
+    ctx.fillStyle = accentDim;
+    ctx.fillRect(104, 252, 470, 52);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(104, 252, 470, 52);
+
+    ctx.font = "bold 23px 'Courier New', monospace";
+    ctx.fillStyle = accent;
+    ctx.fillText("● 2010'DA $100 YATIRSAYDIN?", 126, 286);
+
+    // 5. Gazete Manşeti (Unvan)
+    ctx.font = "900 48px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = accent;
+    const afterTitleY = wrapCanvasText(ctx, data.rank, 104, 372, 872, 60, 2);
+
+    // 6. Alt Haber Metni
+    ctx.font = "400 28px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = "#2b2118";
+    wrapCanvasText(ctx, data.summary, 104, afterTitleY + 12, 872, 40, 4);
+
+    // 7. Borsa Ana Servet Kutusu
+    ctx.fillStyle = "#fbf6eb";
+    ctx.fillRect(104, 650, 872, 225);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = ink;
+    ctx.strokeRect(104, 650, 872, 225);
+
+    ctx.font = "bold 22px 'Courier New', monospace";
+    ctx.fillStyle = mutedInk;
+    ctx.fillText("2026'DA SENİN ULAŞTIĞIN SERVET", 140, 702);
+
+    ctx.font = "bold 80px 'Courier New', monospace";
+    ctx.fillStyle = accent;
+    ctx.fillText(data.totalWorthStr, 140, 795);
+
+    const ratioPct = Math.min(100, Math.max(2, Math.round((data.totalWorthNum / data.maxHodlNum) * 100)));
+    ctx.fillStyle = "#e4d6bc";
+    ctx.fillRect(140, 825, 800, 16);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(140, 825, 800, 16);
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(140, 825, Math.max(18, Math.round((800 * ratioPct) / 100)), 16);
+
+    // 8. Yan Yana Borsa Cetveli Kutuları
+    ctx.fillStyle = "#fbf6eb";
+    ctx.fillRect(104, 905, 420, 175);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = ink;
+    ctx.strokeRect(104, 905, 420, 175);
+
+    ctx.font = "bold 21px 'Courier New', monospace";
+    ctx.fillStyle = mutedInk;
+    ctx.fillText("HİÇ DOKUNMASAYDIN", 134, 956);
+
+    ctx.font = "bold 44px 'Courier New', monospace";
+    ctx.fillStyle = "#854d0e";
+    ctx.fillText(data.maxHodlStr, 134, 1028);
+
+    ctx.fillStyle = "#fbf6eb";
+    ctx.fillRect(556, 905, 420, 175);
+    ctx.strokeRect(556, 905, 420, 175);
+
+    ctx.font = "bold 21px 'Courier New', monospace";
+    ctx.fillStyle = mutedInk;
+    ctx.fillText("KALAN BTC / NAKİT", 586, 956);
+
+    ctx.font = "bold 26px 'Courier New', monospace";
+    ctx.fillStyle = ink;
+    ctx.fillText(data.breakdownStr, 586, 1024);
+
+    // 9. Stres Barı
+    ctx.fillStyle = "#fbf6eb";
+    ctx.fillRect(104, 1110, 872, 115);
+    ctx.strokeRect(104, 1110, 872, 115);
+
+    ctx.font = "bold 22px 'Courier New', monospace";
+    ctx.fillStyle = mutedInk;
+    ctx.fillText("PSİKOLOJİK STRES SEVİYESİ", 140, 1156);
+
+    const stressColor = data.stress < 40 ? "#1e5631" : data.stress < 75 ? "#854d0e" : "#9b1c1c";
+    ctx.fillStyle = stressColor;
+    ctx.fillText(`%${data.stress}`, 870, 1156);
+
+    ctx.fillStyle = "#e4d6bc";
+    ctx.fillRect(140, 1180, 800, 20);
+    ctx.strokeRect(140, 1180, 800, 20);
+
+    const fillW = Math.max(24, Math.round((800 * data.stress) / 100));
+    ctx.fillStyle = stressColor;
+    ctx.fillRect(140, 1180, fillW, 20);
+
+    // 10. Telgraf / Karar Kayıtları Kutusu
+    ctx.fillStyle = "#efe4ce";
+    ctx.fillRect(104, 1255, 872, 345);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(104, 1255, 872, 345);
+
+    ctx.font = "bold 22px 'Courier New', monospace";
+    ctx.fillStyle = mutedInk;
+    ctx.fillText("ARŞİV KAYITLARI:", 140, 1304);
+
+    const highlights = data.logs.slice(-4);
+    ctx.font = "400 24px 'Courier New', monospace";
+    ctx.fillStyle = ink;
+    let logY = 1354;
+    highlights.forEach(item => {
+      const cleanLine = "• " + (item.length > 48 ? item.slice(0, 45) + "..." : item);
+      ctx.fillText(cleanLine, 140, logY);
+      logY += 54;
+    });
+
+    // 11. Alt Gazete Künyesi
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(104, 1638);
+    ctx.lineTo(976, 1638);
+    ctx.stroke();
+
+    ctx.font = "bold 32px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = ink;
+    ctx.fillText("Sen olsan satmadan dayanabilir miydin?", 104, 1702);
+
+    ctx.font = "bold 25px 'Courier New', monospace";
+    ctx.fillStyle = "#9b1c1c";
+    ctx.fillText("TikTok: @cryptopolat  •  Telegram: @crypto_polat", 104, 1762);
+
+    const dataUrl = canvas.toDataURL("image/png");
+    document.getElementById("sharePreviewImg").src = dataUrl;
+    window.lastShareDataUrl = dataUrl;
+
+    canvas.toBlob(blob => {
+      window.lastShareBlob = blob;
+      if (blob) {
+        window.lastShareFile = new File([blob], "kripto-polat-gazete-sonuc.png", { type: "image/png" });
+      }
+    }, "image/png");
+  }
+
+  function showEndScreen() {
+    document.getElementById("terminalBox").classList.remove("danger-glow");
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("endScreen").classList.remove("hidden");
+    updateMusicTension(20);
+
+    const finalBtcValue = state.btc * CONFIG.finalPrice2026;
+    const totalWorth = finalBtcValue + state.cash;
+    const maxHodlWorth = CONFIG.initialBtc * CONFIG.finalPrice2026;
+
+    const totalWorthStr = formatMoney(totalWorth);
+    const breakdownStr = `${state.btc.toFixed(2)} BTC / ${formatMoney(state.cash)}`;
+    const maxHodlStr = formatMoney(maxHodlWorth);
+
+    document.getElementById("finalUserWorth").textContent = totalWorthStr;
+    document.getElementById("finalBreakdown").textContent = breakdownStr;
+    document.getElementById("finalHodlWorth").textContent = maxHodlStr;
+
+    let rank = "";
+    let summary = "";
+    let isWin = true;
+
+    if (state.btc >= 1000) {
+      rank = "💎 ELMAS ELLER (EFSANE)";
+      summary = "İnanılmaz bir irade! Ailenin 'ev al' baskısına, batan borsalara ve %90'lık çöküşlere rağmen elindekine sahip çıktın. 100 doları tarihi bir servete dönüştürdün.";
+    } else if (state.btc >= 200 || totalWorth >= 10000000) {
+      rank = "🧠 SOĞUKKANLI STRATEJİST";
+      summary = "Ne açgözlülüğe kapıldın ne de paniğe yenildin. Zirvelerde akıllıca kâr alıp hayatını garantiye alırken ana hazineyi korudun. Gerçek yatırımcı psikolojisi budur.";
+    } else if (totalWorth >= 250000) {
+      rank = "🏠 ERKEN EMEKLİ (TEMKİNLİ KAZANAN)";
+      summary = "Güzel bir servet kazandın ve hayatını kurtardın ama büyük yükselişten erken indin. Yine de 100 doları yüz binlerce dolara çevirmek muazzam bir başarı.";
+    } else {
+      isWin = false;
+      rank = "📉 ERKEN HAVLU ATAN / BATTIN";
+      summary = state.panicSold
+        ? "Stresin %100'e vurdu ve tam dip noktada panik satışı yaptın! İşte bu yüzden '2010'da alsaydım zengin olurdum' diyenlerin %99'u o parayı tutamazdı."
+        : "İlk büyük fırtınalarda korkup elindeki hazineyi ucuza devrettin ve sonraki yılları dışarıdan izledin. Piyasada en zor şey doğru coini bulmak değil, sabredebilmektir.";
+    }
+
+    const scorecardBox = document.getElementById("scorecardBox");
+    scorecardBox.style.borderColor = isWin ? "var(--border-dark)" : "var(--red)";
+    document.getElementById("finalUserWorth").style.color = isWin ? "var(--green)" : "var(--red)";
+    document.getElementById("rankTitle").textContent = rank;
+    document.getElementById("rankTitle").style.color = isWin ? "var(--green)" : "var(--red)";
+    document.getElementById("rankSummary").textContent = summary;
+    document.getElementById("decisionLog").innerHTML = state.logs.map(l => `• ${l}`).join("<br>");
+
+    window.lastShareText = `2010 Bitcoin Zaman Yolculuğu Simülasyonu'nu tamamladım!\nUnvanım: ${rank}\nUlaştığım Servet: ${totalWorthStr} (Hiç dokunmasam: ${maxHodlStr})\n\nSen olsan dayanabilir miydin? 👉 @cryptopolat`;
+
+    generateStoryCard({
+      rank,
+      summary,
+      totalWorthStr,
+      totalWorthNum: totalWorth,
+      maxHodlStr,
+      maxHodlNum: maxHodlWorth,
+      breakdownStr,
+      stress: state.stress,
+      logs: state.logs,
+      isWin
+    });
+  }
+
+  async function shareResultCard() {
+    const btn = document.getElementById("shareBtn");
+    playTone("click");
+
+    if (window.lastShareFile && navigator.canShare && navigator.canShare({ files: [window.lastShareFile] })) {
+      try {
+        await navigator.share({
+          files: [window.lastShareFile],
+          title: "2010 Bitcoin Zaman Yolculuğu Sonucum",
+          text: window.lastShareText
+        });
+        btn.textContent = "PAYLAŞILDI! ✓";
+        setTimeout(() => {
+          btn.textContent = "GAZETE KUPÜRÜNÜ PAYLAŞ / İNDİR 📰";
+        }, 2500);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    try {
+      if (window.lastShareBlob && navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": window.lastShareBlob })
+        ]);
+      }
+    } catch (e) {}
+
+    if (window.lastShareDataUrl) {
+      const a = document.createElement("a");
+      a.href = window.lastShareDataUrl;
+      a.download = "kripto-polat-gazete-sonuc.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    btn.textContent = "GAZETE KUPÜRÜ İNDİRİLDİ! ✓";
+    setTimeout(() => {
+      btn.textContent = "GAZETE KUPÜRÜNÜ PAYLAŞ / İNDİR 📰";
+    }, 2800);
+  }
+</script>
+</body>
+</html>
